@@ -20,6 +20,7 @@ data "aws_ssm_parameter" "private_subnet_id" {
 
 data "aws_ssm_parameter" "sg_id" {
   name = "/${var.project}/${var.environment}/${component}_sg_id"
+  type  = "String"
 }
 
 data "aws_ssm_parameter" "vpc_id" {
