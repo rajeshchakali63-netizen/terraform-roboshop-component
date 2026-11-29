@@ -96,7 +96,7 @@ resource "aws_lb_target_group" "main" {
 
    health_check {
     enabled             = true
-    path                = var.component == "frontend" ? "/" : "health"
+    path                = var.component == "frontend" ? "/" : "/health"
     port                = var.component == "frontend" ? 80 : 8080
     protocol            = "HTTP"
     healthy_threshold   = 2
