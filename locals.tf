@@ -4,7 +4,7 @@ locals {
   sg_id = data.aws_ssm_parameter.sg_id.value
   vpc_id = data.aws_ssm_parameter.vpc_id.value
   frontend_alb_listener_arn = data.aws_ssm_parameter.frontend_alb_listener_arn.value
-  backend_alb_listener_arn = data.aws_ssm_parameter.backend_alb_listener_arn.valu
+  backend_alb_listener_arn = data.aws_ssm_parameter.backend_alb_listener_arn.value
   ami_id = data.aws_ami.joindevops.id
   common_name = "${var.project}-${var.environment}"
   common_tags = {
