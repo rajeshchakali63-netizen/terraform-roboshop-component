@@ -6,7 +6,7 @@ resource "aws_instance" "main" {
    tags = merge(
     local.common_tags,
     {
-        Name = "${local.common_name}-${component}"
+        Name = "${local.common_name}-${var.component}"
     }
    )
 }
@@ -31,7 +31,7 @@ resource "aws_instance" "main" {
    provisioner "remote-exec" {
     inline = [
       "chmod +x /tmp/bootstrap.sh",
-      "sudo sh /tmp/bootstrap.sh ${component}  ${var.environment} ${var.app_version}"
+      "sudo sh /tmp/bootstrap.sh ${var.component}  ${var.environment} ${var.app_version}"
     ]
   }
 }
