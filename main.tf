@@ -3,6 +3,7 @@ resource "aws_instance" "main" {
   instance_type = "t3.micro"
   subnet_id     = local.private_subnet_id
   vpc_security_group_ids = [local.sg_id]
+  associate_public_ip_address = false
    tags = merge(
     local.common_tags,
     {
